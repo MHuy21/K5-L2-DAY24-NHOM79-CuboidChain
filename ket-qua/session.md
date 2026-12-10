@@ -27,3 +27,7 @@ hai frame cùng sequence cách nhau ít nhất 5 chỉ số, xếp xen kẽ sequ
 | L3 | s03f47 s04f43 s05f17 s01f08 s02f03 s03f57 | C | A | B | |
 
 Vòng 2 giữ tác giả và frame, đổi chỗ K1/K2 (`schedule_r2.csv`).
+
+## Khác biệt so với đề
+
+- CVAT local là bản 2.81.0 (đề yêu cầu từ 2.83), dùng `cvat-sdk` 2.81.0 cùng nhánh server.
