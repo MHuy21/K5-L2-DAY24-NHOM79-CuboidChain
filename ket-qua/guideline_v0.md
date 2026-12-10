@@ -1,34 +1,68 @@
-# Guideline v0 · NHOM79 · Day 24
+# Guideline v0 · NHÓM79 · Day 24
 
-Lớp: **Car, Truck, Bus, Cyclist, Pedestrian**. Phạm vi: tâm hộp ≤ 50 m theo mặt ngang. Mỗi vật một cuboid **Shape**.
+**Phiên bản:** v0 · **Ngày:** 2026-12-10 · **Tác giả:** B (Quân)
 
-## Quy tắc
-
-| Rule ID | Khi | Thì (tiêu chí đo được) |
-| --- | --- | --- |
-| R-N79-01 · Che khuất | Vật bị vật khác che một phần | Bật `occluded` (phím `Q`); hộp vẫn bao trọn phần suy luận được. Không bị che thì tắt. |
-| R-N79-02 · Thưa điểm | Thấy ≥ 15–20% thể tích hộp, hoặc ảnh camera đủ rõ để nhận hình dạng | Vẽ hộp. Không đủ cơ sở thì bỏ qua và ghi ca chờ. Hộp có < 5 điểm phải mở ảnh camera trước khi giữ. |
-| R-N79-03 · Hướng đầu | Mọi hộp | Vạch `+X` chỉ về đầu xe (hướng đi; xe đứng yên thì theo đầu xe thấy trên camera). Lệch ≤ 30°. Người đi bộ theo hướng đi hoặc hướng mặt. |
-| R-N79-04 · Đáy | Mọi hộp | Đáy cách mặt đường quanh hộp ≤ 0,20 m, kiểm ở view Side. Sửa bằng cách dời cả hộp nếu chiều cao đã đúng. |
-| R-N79-05 · Car/Truck | Bán tải, van | Bán tải và van chở hàng là **Truck**; van, minivan, SUV chở người là **Car**. Rơ-moóc là hộp Truck riêng. |
-| R-N79-06 · Hai bánh | Người và xe hai bánh | Đang ngồi lái: **một** hộp **Cyclist** gồm người và xe. Dắt xe: **Pedestrian**. Xe dựng không người: không vẽ. |
-| R-N79-07 · Kích thước | Mọi hộp | Mỗi chiều lệch ≤ 15% so với vật (đo ở Top, Side, Front), đối chiếu bảng 4.3 của Day 13. |
+Áp dụng cho cuboid 3D trên dữ liệu VF (5 sequence, LiDAR + camera).
+Hệ trục: x trái, y sau, z lên; đầu xe = hướng −y.
 
 ## Mã lỗi
 
-| Mã | Lỗi | Ngưỡng | Mức (`muc`) |
-| --- | --- | --- | --- |
-| E1 | Sai hướng | > 90°: ngược đầu · 30–90°: lệch hướng | `nang` · `chinh` |
-| E2 | Sai đáy | Lơ lửng hoặc chìm > 0,3 m | `chinh` |
-| E3 | Sai kích thước | Một chiều lệch > 15% hoặc ngoài bảng 4.3 | `chinh` |
-| E4 | Sai lớp | Pedestrian ↔ Cyclist là `nang` | `nang` / `chinh` |
-| E5 | Thiếu vật | ≤ 30 m: `nang` · 30–50 m: `chinh` | `nang` / `chinh` |
-| E6 | Hộp ma hoặc hộp trùng | Không có vật thật | `chinh` |
-| E7 | Lệch tâm | Tâm lệch > 0,3 m so với cụm điểm | `chinh` |
-| E8 | Sai `occluded` | Trái R-N79-01 | `nhe` |
+| Mã | Mô tả | Mức (`muc`) |
+|----|-------|-------------|
+| E1 | Sai hướng: lệch > 90° (ngược đầu) hoặc 30°–90° (lệch hướng) | > 90°: `nang`; 30°–90°: `chinh` |
+| E2 | Đáy lơ lửng hoặc ngập đất (lệch > 0,30 m) | `chinh` |
+| E3 | Kích thước lệch > 15% so với vật, hoặc ngoài dải ở R-N79-03 | `chinh` |
+| E4 | Sai lớp (Car/Truck, Pedestrian/Cyclist, Bus/Truck) | Pedestrian ↔ Cyclist: `nang`; còn lại: `chinh` hoặc `nang` |
+| E5 | Thiếu vật trong 50 m (đủ điểm hoặc rõ trên camera) | ≤ 30 m: `nang`; 30–50 m: `chinh` |
+| E6 | Hộp ma (không có vật thật) hoặc hộp trùng | `chinh` |
+| E7 | Lệch tâm so với cụm điểm (thường > 0,30 m) | `chinh` |
+| E8 | Sai đánh dấu `occluded` | `nhe` |
 
-## Cách kiểm và ghi
+## Quy tắc
 
-- Thứ tự mỗi frame: vật thiếu gần xe → ngược đầu → đáy → kích thước → lớp.
-- Lượt K1, K2: **ghi nhật ký trước khi sửa**, kèm bằng chứng quan sát được và Rule ID.
-- Đổi quy tắc chỉ qua `cr_form.csv` đã được duyệt.
+### R-N79-01 · Hướng đầu
+Vạch đỏ ngắn (`+X` của cuboid) phải chỉ về đầu xe (hướng di chuyển hoặc đầu xe khi đứng yên). Đối chiếu ảnh camera để phân biệt đầu và đuôi.
+**Sai:** góc lệch so với hướng thực > 30° (> 90° là ngược đầu). Mã: **E1**.
+Kiểm: góc nhìn Top trong CVAT → đối chiếu ảnh camera; sửa bằng cách kéo chấm xanh ở Top.
+
+### R-N79-02 · Đáy chạm đường
+Đáy hộp (z − h/2) lệch mặt đường ≤ 0,30 m.
+**Sai:** đáy lơ lửng hoặc ngập đất > 0,30 m. Mã: **E2**.
+Kiểm: góc nhìn Side; đáy hộp phải sát hàng điểm nền; hạ bằng cách kéo trong lòng hộp ở Side.
+
+### R-N79-03 · Kích thước
+Dài (l), rộng (w), cao (h) phải nằm trong dải chuẩn theo lớp (±15%).
+**Sai:** bất kỳ chiều nào vượt dải × 0,85–× 1,15. Mã: **E3**.
+Dải tham chiếu:
+
+| Lớp | l (m) | w (m) | h (m) |
+|-----|-------|-------|-------|
+| Car | 3,8–5,3 | 1,7–2,1 | 1,4–2,1 |
+| Truck | 2,0–16,0 | 1,5–2,6 | 0,8–4,1 |
+| Bus | 10,0–18,5 | 2,5–3,1 | 3,0–3,5 |
+| Cyclist | 1,6–3,5 | 0,5–1,5 | 1,4–2,0 |
+| Pedestrian | 0,3–0,9 | 0,3–0,9 | 0,9–1,95 |
+
+### R-N79-04 · Phân lớp Car / Truck
+Hộp có l > 5,5 m không được nhãn Car (phải là Truck hoặc Bus — Car max là 5,3 m theo bảng Day 14).
+Hộp nhãn Truck có l < 3,0 m và h < 1,5 m phải kiểm lại (có thể là Car). Mã: **E4**.
+Trường hợp hay nhầm: **van chở hàng** → Truck (không phải Car); **bán tải** → Truck; **người dắt xe** → Pedestrian (không phải Cyclist); **rơ-moóc** → Truck riêng, vẽ cuboid tách khỏi đầu kéo.
+Kiểm: đo l trong CVAT → đối chiếu ảnh camera; thay nhãn trong bảng Objects.
+
+### R-N79-05 · Thưa điểm / che khuất
+Hộp có < 5 điểm bên trong (tương đương < 15% thể tích có điểm) bắt buộc kiểm bằng mắt qua camera.
+**Giữ** nếu vật rõ trong camera và hình dạng nhận ra được. **Xóa** nếu không có căn cứ suy luận. Hộp phải xóa vì không có vật: mã **E6**.
+Phạm vi áp dụng: chỉ kiểm vật có tâm ≤ 50 m (cùng phạm vi script).
+
+### R-N79-06 · Che khuất (`occluded`)
+Bật `occluded` (phím `Q`) khi vật bị vật khác che một phần; cuboid vẫn bao trọn phần suy luận được. Chỉ thưa điểm do xa thì không bật.
+**Sai:** bật hoặc tắt không đúng. Mã: **E8**.
+Kiểm: đối chiếu ảnh camera; xem cờ occluded trong bảng Objects.
+
+## Thứ tự kiểm mỗi lượt (15 phút / 6 frame)
+
+1. Vật thiếu gần xe — E5
+2. Hộp ngược đầu — E1 (xem camera)
+3. Đáy hộp — E2 (xem Side)
+4. Kích thước — E3
+5. Lớp Car / Truck — E4
