@@ -1,0 +1,4 @@
+lat,frames,T,K1,K2
+L1,s01f21 s02f16 s03f01 s04f22 s05f28 s01f53,A,C,B
+L2,s02f41 s03f23 s04f00 s05f00 s01f27 s02f09,B,A,C
+L3,s03f47 s04f43 s05f17 s01f08 s02f03 s03f57,C,B,A

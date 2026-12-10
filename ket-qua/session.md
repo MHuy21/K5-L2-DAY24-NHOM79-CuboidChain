@@ -20,14 +20,19 @@ hai frame cùng sequence cách nhau ít nhất 5 chỉ số, xếp xen kẽ sequ
 
 ## Phần việc vòng 1
 
-| Phần | Frame | T | K1 | K2 | Task ID |
+| Phần | Frame | T | K1 | K2 | Task ID (máy tác giả) |
 | --- | --- | --- | --- | --- | --- |
 | L1 | s01f21 s02f16 s03f01 s04f22 s05f28 s01f53 | A | B | C | 46 |
-| L2 | s02f41 s03f23 s04f00 s05f00 s01f27 s02f09 | B | C | A | 47 |
-| L3 | s03f47 s04f43 s05f17 s01f08 s02f03 s03f57 | C | A | B | 48 |
+| L2 | s02f41 s03f23 s04f00 s05f00 s01f27 s02f09 | B | C | A | chưa ghi |
+| L3 | s03f47 s04f43 s05f17 s01f08 s02f03 s03f57 | C | A | B | chưa ghi |
 
 Vòng 2 giữ tác giả và frame, đổi chỗ K1/K2 (`schedule_r2.csv`).
 
 ## Khác biệt so với đề
 
 - CVAT local là bản 2.81.0 (đề yêu cầu từ 2.83), dùng `cvat-sdk` 2.81.0 cùng nhánh server.
+- Người kiểm không sang máy tác giả: nạp snapshot lượt trước (lấy từ GitHub) vào task mới trên CVAT máy mình
+  (`RULES.md` yêu cầu kiểm trên máy tác giả). ID hộp trên task mới khác tệp nguồn; `box_id` trong nhật ký lấy theo
+  snapshot đầu vào của lượt đó.
+- Pre-label hai ngưỡng điểm khác nhau: L1 giữ hộp từ 0,4; L2 và L3 giữ hộp từ 0,5. Mỗi tệp `r0_L<n>.csv` là bản
+  pre-label thực tế đã nạp cho phần đó.

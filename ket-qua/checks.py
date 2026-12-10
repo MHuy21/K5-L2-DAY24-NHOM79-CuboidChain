@@ -1,12 +1,10 @@
 """Flag cuboids for review using a local VF point cloud and a snapshot CSV.
 
-Luật nhóm NHOM79 (nháp v0 — chỉnh trước GĐ1):
-  R_DAY   → E2  đáy lơ lửng / ngập đất
-  R_SIZE  → E3  kích thước ngoài dải
-  R_PTS   → E6  thưa điểm (< 5 điểm bên trong)
-  R_CLASS → E4  Car quá dài / Truck quá nhỏ
-  R_OVERLAP → E7  hộp chồng lấp hộp khác cùng frame
-  R_HEADING → E1  hướng đầu nghi ngờ (yaw gần 0 / π trong khi xe đứng ngang)
+Luật nhóm NHOM79. Cờ là yêu cầu xem lại hộp, chưa phải lỗi đã xác nhận.
+  Starter : R_DAY → E2 đáy · R_SIZE → E3 ngoài dải · R_PTS → E6 dưới 5 điểm
+  Nhóm    : R_CLASS → E4 lớp trái kích thước · R_HEADING → E1 xe bên hông quay ngang
+            R_TRUNG → E6 hộp trùng · R_TRUC → E1 lệch trục điểm
+            R_NGUOC → E1 ngược dòng xe cùng làn · R_TRAN → E3 điểm tràn ngoài hộp
 """
 
 import argparse
@@ -19,14 +17,19 @@ import sys
 
 import numpy as np
 
+# Reuse the repo geometry helpers (this file lives in ket-qua/, next to scripts/).
+sys.path.append(str(Path(__file__).resolve().parents[1] / "scripts"))
+from prelabel import bev_iou, yaw_diff  # noqa: E402
+
 FIELDS = "frame,id,class,x,y,z,l,w,h,yaw,occluded".split(",")
 SIZES = {
-    "Car":        ((3.8, 5.3),  (1.7, 2.1), (1.4, 2.1)),
-    "Truck":      ((2.0, 16.0), (1.5, 2.6), (0.8, 4.1)),
-    "Bus":        ((10.0, 18.5),(2.5, 3.1), (3.0, 3.5)),
-    "Cyclist":    ((1.6, 3.5),  (0.5, 1.5), (1.4, 2.0)),
-    "Pedestrian": ((0.3, 0.9),  (0.3, 0.9), (0.9, 1.95)),
+    "Car": ((3.8, 5.3), (1.7, 2.1), (1.4, 2.1)),
+    "Truck": ((2.0, 16.0), (1.5, 2.6), (0.8, 4.1)),
+    "Bus": ((10.0, 18.5), (2.5, 3.1), (3.0, 3.5)),
+    "Cyclist": ((1.6, 3.5), (0.5, 1.5), (1.4, 2.0)),
+    "Pedestrian": ((0.3, 0.9), (0.3, 0.9), (0.9, 1.95)),
 }
+VEHICLES = {"Car", "Truck", "Bus"}
 
 
 class Context:
@@ -65,92 +68,121 @@ class Context:
                 and math.hypot(other["x"] - box["x"], other["y"] - box["y"]) <= radius]
 
 
-# ---------------------------------------------------------------------------
-# Luật từ starter (giữ nguyên)
-# ---------------------------------------------------------------------------
-
 def rule_day(box, ctx):
-    """E2 · Đáy lơ lửng hoặc ngập đất > 0,30 m (R-N79-02)."""
     ground = ctx.ground_z(box)
     bottom = box["z"] - box["h"] / 2
     return ["E2"] if ground is not None and abs(bottom - ground) > 0.3 else []
 
 
 def rule_size(box, ctx):
-    """E3 · Kích thước ngoài dải chuẩn ±15% (R-N79-03)."""
     bounds = ctx.size_range(box["cls"])
     return ["E3"] if any(not low <= box[axis] <= high
-                         for axis, (low, high) in zip(("l", "w", "h"), bounds)) else []
+                          for axis, (low, high) in zip(("l", "w", "h"), bounds)) else []
 
 
 def rule_pts(box, ctx):
-    """E6 · Thưa điểm (< 5 điểm bên trong) — cần kiểm bằng camera (R-N79-05)."""
+    # Few points are a reason to inspect E6, including when a real object is occluded.
     return ["E6"] if len(ctx.points_in_box(box)) < 5 else []
 
 
-# ---------------------------------------------------------------------------
-# Luật bổ sung NHOM79
-# ---------------------------------------------------------------------------
+# --- NHOM79 rules ---
 
-def rule_class(box, ctx):
-    """E4 · Sai lớp Car / Truck (R-N79-04).
+def above_road(box, ctx):
+    """Height band of the object body: above the road points, below the box roof."""
+    ground = ctx.ground_z(box)
+    floor = (ground if ground is not None else box["z"] - box["h"] / 2) + 0.3
+    z = ctx.points[:, 2]
+    return (z >= floor) & (z <= box["z"] + box["h"] / 2)
 
-    - Car có l > 6,5 m → ghi E4 (có thể phải đổi thành Truck/Bus).
-    - Truck có l < 3,0 m và h < 1,5 m → ghi E4 (có thể là Car).
-    """
-    cls, l, h = box["cls"], box["l"], box["h"]
-    if cls == "Car" and l > 5.5:
-        return ["E4"]
-    if cls == "Truck" and l < 3.0 and h < 1.5:
-        return ["E4"]
+
+def body_points(box, ctx, margin):
+    """Body points within the footprint grown by margin."""
+    u, v = ctx.footprint(box)
+    return (u <= box["l"] / 2 + margin) & (v <= box["w"] / 2 + margin) & above_road(box, ctx)
+
+
+def rule_trung(box, ctx):
+    """Duplicate box: BEV-IoU > 0.3 with another one. Flag only the weaker of the two."""
+    mine = len(ctx.points_in_box(box))
+    for other in ctx.neighbors(box, 10):
+        if bev_iou(box, other) > 0.3:
+            theirs = len(ctx.points_in_box(other))
+            if mine < theirs or (mine == theirs and box["id"] > other["id"]):
+                return ["E6"]
     return []
 
 
-def rule_overlap(box, ctx):
-    """E7 · Hộp chồng lấp hộp khác (tâm cách nhau < nửa tổng cạnh ngắn) (R-N79-07).
+def rule_truc(box, ctx):
+    """Vehicle heading off the long axis of its points by more than 30 degrees."""
+    if box["cls"] not in VEHICLES:
+        return []
+    # Gather by a circle, not by the box footprint: a wrongly turned box would crop the evidence.
+    reach = max(box["l"], box["w"]) / 2 + 0.3
+    near = (np.hypot(ctx.points[:, 0] - box["x"], ctx.points[:, 1] - box["y"]) <= reach) & above_road(box, ctx)
+    for other in ctx.neighbors(box, 12):
+        if bev_iou(box, other) <= 0.3:
+            u, v = ctx.footprint(other)
+            near &= (u > other["l"] / 2) | (v > other["w"] / 2)
+    xy = ctx.points[near][:, :2]
+    if len(xy) < 30:
+        return []
+    xy = xy - xy.mean(axis=0)
+    values, vectors = np.linalg.eigh(np.cov(xy.T))
+    major = vectors[:, 1]
+    low, high = np.percentile(xy @ major, (2, 98))
+    # A cluster no longer than the box width may be a rear face seen alone: not evidence.
+    if values[1] < 4 * values[0] or high - low <= max(1.2 * box["w"], 2.4):
+        return []
+    diff = (math.atan2(major[1], major[0]) - box["yaw"]) % math.pi
+    return ["E1"] if min(diff, math.pi - diff) > math.radians(30) else []
 
-    Dùng khoảng cách tâm 2D so với min(w_a, w_b) làm ngưỡng nhanh.
-    Chỉ gắn cờ hộp có ID nhỏ hơn để tránh báo cặp hai lần.
-    """
-    for other in ctx.boxes:
-        if other["id"] >= box["id"]:
-            continue
-        dist = math.hypot(other["x"] - box["x"], other["y"] - box["y"])
-        threshold = (min(box["w"], other["w"]) + min(box["l"], other["l"])) / 4
-        if dist < threshold:
-            return ["E7"]
+
+def rule_nguoc(box, ctx):
+    """Vehicle facing against the others queued in the same lane."""
+    if box["cls"] not in VEHICLES:
+        return []
+    c, s = math.cos(box["yaw"]), math.sin(box["yaw"])
+    same = opposite = 0
+    for other in ctx.neighbors(box, 15):
+        side = abs(-s * (other["x"] - box["x"]) + c * (other["y"] - box["y"]))
+        if other["cls"] in VEHICLES and side <= 1.5:
+            turn = yaw_diff(box["yaw"], other["yaw"])
+            same += turn < math.radians(30)
+            opposite += turn > math.radians(150)
+    return ["E1"] if opposite and not same else []
+
+
+def rule_tran(box, ctx):
+    """Vehicle points spilling just outside the box: too small or shifted."""
+    if box["cls"] not in VEHICLES:
+        return []
+    inside = np.count_nonzero(body_points(box, ctx, 0.05))
+    shell = np.count_nonzero(body_points(box, ctx, 0.4)) - inside
+    return ["E3"] if shell >= 10 and shell > 0.1 * inside else []
+
+
+def rule_class(box, ctx):
+    """E4 · Class contradicts size (R-N79-04): Car as long or tall as a truck, Truck as small
+    as a car, Pedestrian as long as a two-wheeler."""
+    cls, length, height = box["cls"], box["l"], box["h"]
+    if cls == "Car" and (length > 5.5 or height >= 2.4):
+        return ["E4"]
+    if cls == "Truck" and length < 3.0 and height < 1.5:
+        return ["E4"]
+    if cls == "Pedestrian" and length >= 1.4:
+        return ["E4"]
     return []
 
 
 def rule_heading(box, ctx):
-    """E1 · Hướng đầu nghi ngờ (R-N79-01).
-
-    Khi xe nằm ngang (|x| > |y|) mà yaw gần 0 hoặc π (đầu chỉ về y), cờ E1.
-    Heuristic: chỉ gắn cờ khi điểm đủ (≥ 10) và l > w × 1,3 để xe rõ hướng.
-    Người kiểm phải đối chiếu camera — script không thể phán quyết.
-    """
-    if box["cls"] not in ("Car", "Truck", "Bus"):
+    """E1 · Vehicle well to one side of the ego car that points sideways (R-N79-01).
+    Needs 10 points and a clearly elongated box; the reviewer decides on the camera image."""
+    if box["cls"] not in VEHICLES or box["l"] <= box["w"] * 1.3 or len(ctx.points_in_box(box)) < 10:
         return []
-    if box["l"] <= box["w"] * 1.3:
-        return []
-    if len(ctx.points_in_box(box)) < 10:
-        return []
-    # Yaw ≈ ±π/2 nghĩa là đầu xe chỉ về x (ngang). Nếu |x| >> |y| (xe nằm ngang
-    # theo trục x) thì yaw gần 0 / π mới là nghi ngờ.
-    yaw_mod = box["yaw"] % math.pi          # thu về [0, π)
-    yaw_from_x = min(yaw_mod, math.pi - yaw_mod)   # khoảng cách từ 0 hoặc π
-    # xe đang di chuyển theo trục y (xa gần xe ego): yaw ~= π/2 là bình thường
-    # Chỉ gắn cờ khi yaw lệch ít hơn 20° so với trục x (0 hoặc π) —
-    # tức là đầu xe chỉ sang ngang dù xe đang ở phía trước/sau.
+    from_x = box["yaw"] % math.pi
     lateral = abs(box["x"]) > abs(box["y"]) * 1.5
-    if lateral and yaw_from_x < math.radians(20):
-        return ["E1"]
-    return []
+    return ["E1"] if lateral and min(from_x, math.pi - from_x) < math.radians(20) else []
 
-
-# ---------------------------------------------------------------------------
-# Hạ tầng (giữ nguyên từ starter)
-# ---------------------------------------------------------------------------
 
 def load_snapshot(path):
     boxes = {}
@@ -190,6 +222,8 @@ def load_points(data_dir, frame):
 
 
 def compare_flags(flags, boxes, audit):
+    """Quick check on one snapshot. Only meaningful when the audit errors still exist in it;
+    on a K2 snapshot they were already fixed, so recall would be near zero by construction."""
     comparable = {(box["frame"], box["id"]) for frame in boxes.values() for box in frame}
     with audit.open(newline="", encoding="utf-8-sig") as handle:
         rows = csv.DictReader(handle)
@@ -215,8 +249,8 @@ def main():
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("--data-vf", type=Path, required=True)
     parser.add_argument("--audit", type=Path,
-                        help="Chỉ để thử nhanh trên MỘT snapshot chưa sửa. Recall/precision cho "
-                             "báo cáo: dùng scripts/script_eval.py")
+                        help="Chỉ để thử nhanh trên MỘT snapshot chưa sửa. Recall/precision cho báo cáo: "
+                             "dùng scripts/script_eval.py (chạy trên snapshot T và K1, không phải K2)")
     parser.add_argument("--out", type=Path, help="Ghi cờ CSV UTF-8 trực tiếp vào tệp")
     args = parser.parse_args()
     rules = [(f"R_{name[5:].upper()}", rule) for name, rule in globals().items()
