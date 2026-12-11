@@ -1,0 +1,15 @@
+frame,box_id,ma_loi,luat,xu_ly,ly_do
+s01f21,4342,E3,R_TRAN,giu,kích thước đúng dải chuẩn; điểm ngoài viền là nhiễu hoặc mép đường/vật cản cạnh xe
+s01f53,4351,E1,R_NGUOC,giu,"xe thuộc làn ngược chiều hoặc đỗ ven đường, giữ hướng nguyên bản"
+s01f53,4359,E1,R_NGUOC,giu,"xe thuộc làn ngược chiều hoặc đỗ ven đường, giữ hướng nguyên bản"
+s01f53,4361,E1,R_NGUOC,giu,"xe thuộc làn ngược chiều hoặc đỗ ven đường, giữ hướng nguyên bản"
+s03f01,4388,E3,R_TRAN,giu,kích thước đúng dải chuẩn; điểm ngoài viền là nhiễu hoặc mép đường/vật cản cạnh xe
+s03f01,4390,E3,R_TRAN,giu,kích thước đúng dải chuẩn; điểm ngoài viền là nhiễu hoặc mép đường/vật cản cạnh xe
+s04f22,4400,E1,R_HEADING,giu,"xe ở bên hông ego, yaw gần ngang; cần ảnh camera, script không kết luận được ngược đầu"
+s04f22,4405,E1,R_HEADING,giu,"xe ở bên hông ego, yaw gần ngang; cần ảnh camera, script không kết luận được ngược đầu"
+s04f22,4407,E1,R_HEADING,giu,"xe ở bên hông ego, yaw gần ngang; cần ảnh camera, script không kết luận được ngược đầu"
+s04f22,4411,E1,R_HEADING,giu,"xe ở bên hông ego, yaw gần ngang; cần ảnh camera, script không kết luận được ngược đầu"
+s04f22,4418,E1,R_HEADING,giu,"xe ở bên hông ego, yaw gần ngang; cần ảnh camera, script không kết luận được ngược đầu"
+s04f22,4419,E1,R_HEADING,giu,"xe ở bên hông ego, yaw gần ngang; cần ảnh camera, script không kết luận được ngược đầu"
+s04f22,4423,E1,R_HEADING,giu,"xe ở bên hông ego, yaw gần ngang; cần ảnh camera, script không kết luận được ngược đầu"
+s05f28,4434,E3,R_TRAN,giu,kích thước đúng dải chuẩn; điểm ngoài viền là nhiễu hoặc mép đường/vật cản cạnh xe

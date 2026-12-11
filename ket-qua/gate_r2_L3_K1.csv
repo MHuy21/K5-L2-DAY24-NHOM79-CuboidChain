@@ -1,0 +1,5 @@
+frame,box_id,ma_loi,luat,xu_ly,ly_do
+s02f03,4294,E3,R_TRAN,giu,kích thước đúng dải chuẩn; điểm ngoài viền là nhiễu hoặc mép đường/vật cản cạnh xe
+s03f47,4337,E1,R_HEADING,giu,"xe chạy ngang giao lộ, hướng khớp mặt đường nhánh"
+s05f17,4334,E3,R_TRAN,giu,kích thước đúng dải chuẩn; điểm ngoài viền là nhiễu hoặc mép đường/vật cản cạnh xe
+s05f17,4335,E1,R_TRUC,giu,"cụm điểm bị che khuất một mặt làm lệch trục PCA, hướng yaw khớp làn xe"
