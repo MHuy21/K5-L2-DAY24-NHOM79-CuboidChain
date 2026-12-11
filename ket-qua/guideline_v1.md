@@ -69,7 +69,8 @@ Kiểm: đối chiếu ảnh camera; xem cờ occluded trong bảng Objects.
 
 ## Changelog v0 → v1
 
-Chưa có đề xuất nào được coach duyệt, nên **không quy tắc nào đổi**. Vòng 2 làm theo đúng các quy tắc trên.
+Chưa có đề xuất nào được coach duyệt, nên **không quy tắc nào đổi** và `checks.py` giữ nguyên ngưỡng v0. Vòng 2 làm theo đúng các quy tắc trên. Khi coach duyệt, chỉ dòng `da_duyet` mới được đưa vào quy tắc và ghi mã `ĐX-xx` ở đây.
+
 Ba đề xuất trong `cr_form.csv` đang `cho_duyet`:
 
 | Mã | Quy tắc | Nội dung | Trạng thái |

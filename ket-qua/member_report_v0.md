@@ -28,13 +28,21 @@ Nguồn: `audit_log_r1.csv` (16 dòng; 2 dòng do lượt kiểm 2 tìm thêm). 
 
 ## Mỗi người một điểm yếu, một hành động
 
-**Các dòng dưới đây do trợ lý AI soạn từ số liệu để thành viên chọn; chưa được thành viên xác nhận.**
+Chốt trước vòng 2. Cùng định nghĩa, cùng đơn vị, cùng cơ sở so sánh ở vòng 2: số lỗi / 100 hộp của bản snapshot dùng để đếm (vòng 1: bản `_T`). Mức đạt = (v2 − v1) / (mục tiêu − v1), kẹp 0–1.
 
-| Thành viên | Điểm yếu (có số) | Hành động đo được ở vòng 2 | Chỉ số kiểm tra | Vòng 1 | Mục tiêu vòng 2 |
-| --- | --- | --- | --- | ---: | ---: |
-| A | Bỏ lọt 2 lỗi trên 60 hộp ở lượt kiểm 1 | Trước khi chuyền: xem hướng đầu mọi xe ở 30–50 m và quét camera tìm vật thiếu | Lỗi lượt sau tìm thêm / 100 hộp mình kiểm 1 | 3,3 | ≤ 1,6 |
-| B | Phần mình còn 9 lỗi E2 trên 79 hộp sau lượt tác giả | Xem đáy từng hộp ở view Side trước khi xuất | Lỗi E2 / 100 hộp phần mình | 11,4 | ≤ 5,7 |
-| C | 1 lỗi E5 do xóa hộp có vật thật (60 hộp) | Đối chiếu camera trước khi xóa mỗi hộp pre-label | Lỗi E5 do xóa nhầm / 100 hộp phần mình | 1,7 | 0 |
+| Thành viên | Điểm yếu (có số) | Hành động đo được ở vòng 2 | Chỉ số kiểm tra | Vòng 1 | Mục tiêu vòng 2 | Trạng thái |
+| --- | --- | --- | --- | ---: | ---: | --- |
+| A | Bỏ lọt 2 lỗi trên 60 hộp ở lượt kiểm 1 | Trước khi chuyền: xem hướng đầu mọi xe ở 30–50 m và quét camera tìm vật thiếu | Lỗi lượt sau tìm thêm / 100 hộp mình kiểm 1 | 3,3 | ≤ 1,6 | A chưa xác nhận |
+| B | Phần L2 còn 9 lỗi E2 trên 79 hộp bản `r1_L2_T.csv` sau lượt tác giả | Trước khi xuất bản tác giả: xem đáy từng hộp ở view Side, chỉnh đến lệch ≤ 0,30 m hoặc ghi lý do giữ | Lỗi E2 còn sau lượt tác giả / 100 hộp phần mình | 11,4 | ≤ 5,7 | B xác nhận 2026-12-11 |
+| C | 1 lỗi E5 do xóa hộp có vật thật (60 hộp) | Đối chiếu camera trước khi xóa mỗi hộp pre-label | Lỗi E5 do xóa nhầm / 100 hộp phần mình | 1,7 | 0 | C chưa xác nhận |
+
+### Cách đếm của B
+
+- Tử số: 9 dòng `ma_loi=E2`, `lat=L2`, `nguon_loi=PL` trong `audit_log_r1.csv` (box_id 4018, 4037, 4053, 4059, 4062, 4067, 4079, 4080, 4089). Cả 9 đều `da_sua=co` ở lượt K1, nên đây là lỗi pre-label còn sót sau lượt tác giả, không phải lỗi B tạo mới.
+- Mẫu số: 79 hộp trong `ket-qua/snapshots/r1_L2_T.csv`.
+- Vòng 1: 9/79 = 11,4 lỗi E2 / 100 hộp.
+- Mục tiêu: ≤ 5,7 / 100 hộp, tức còn không quá 5 lỗi E2 trên 79 hộp nếu số hộp không đổi. Giảm một nửa so với vòng 1, không đặt 0 vì pre-label lệch đáy hàng loạt.
+- Lỗi B tự tạo (`nguon_loi=T`) chỉ có 1 dòng E3 (box_id 4104). Không lấy làm chỉ số chính vì mẫu quá nhỏ để đo cải thiện.
 
 ## Lỗi lặp lại cả nhóm → đề xuất đổi quy tắc đã gửi
 
