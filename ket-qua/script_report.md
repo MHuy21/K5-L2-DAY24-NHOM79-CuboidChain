@@ -77,11 +77,12 @@ Sáu luật nhóm thêm chưa khớp mã lỗi nào trong dữ liệu vòng 1, n
 
 ## Cờ nhầm
 
-Mới có 1 ca được xác minh bằng mắt, qua mẫu QC5 của L2.
+Hai ca được xác minh bằng mắt, qua mẫu QC5.
 
 | Phần · frame · hộp | Luật | Kết quả kiểm | Vì sao cờ nhầm |
 | --- | --- | --- | --- |
 | L2 · s02f09 · 4457 | R_HEADING (E1) | Hộp đúng (QC5 `Q028`, người kiểm A) | Xe chạy ngang giao lộ, nên đầu quay ngang là đúng |
+| L3 · s05f17 · 10351 | R_TRUC (E1) | Hộp đúng (QC5 `Q059`, người kiểm B) | Người kiểm không ghi lý do. Luật này dễ nhầm khi điểm của vật bên cạnh lẫn vào |
 
 ## Lỗi script bỏ lọt
 

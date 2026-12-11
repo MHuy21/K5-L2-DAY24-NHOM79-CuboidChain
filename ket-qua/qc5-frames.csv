@@ -1,4 +1,4 @@
 lat,frame,finding_id,trang_thai,class,dist_m,ma_loi,muc,rule_id,bang_chung,nguoi_kiem,nguoi_phan_xu,ghi_chu
 L1,s01f21,,da_quet,,,,,,,C,,không thấy vật thiếu trong 50 m
 L2,s02f41,,da_quet,,,,,,,A,,không thấy vật thiếu trong 50 m
-L3,s04f43,,,,,,,,,B,,
+L3,s04f43,,da_quet,,,,,,,B,,không thấy vật thiếu trong 50 m

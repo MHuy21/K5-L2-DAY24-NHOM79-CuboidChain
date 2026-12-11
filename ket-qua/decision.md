@@ -1,52 +1,47 @@
 # Quyết định nghiệm thu lô · NHOM79 · Day 24
 
-**Người ký:** B (Quân) · **Ngày:** 2026-12-11
+**Quyết định: Hold** · **Người ký:** B · **Ngày:** 2026-12-11
 
-## 1. Bộ nhãn được nghiệm thu
+## 1. Phạm vi
 
-Bản nhãn v1 là tập `r2_L<n>_K2.csv` của cả ba phần việc, đã khóa tại commit:
+- Bộ nhãn v1: `r2_L1_K2.csv`, `r2_L2_K2.csv`, `r2_L3_K2.csv` (243 hộp, 18 frame), khóa tại commit `e07b6f2`.
+- SHA256 bộ snapshot: `80f68e90c0c13c3579e2972066d4877b0252d5d9612c4bcfa2c7e111d0f9a190`.
+- Guideline v1; seed lấy mẫu 79.
 
-| Snapshot | Commit khóa |
-| --- | --- |
-| `r2_L1_K2.csv` | `bb1180d` |
-| `r2_L2_K2.csv` | `e07b6f2` |
-| `r2_L3_K2.csv` | `b79902c` |
+## 2. Mẫu cuboid
 
-## 2. Lấy mẫu QC 5
+| Hạng mục | Số | Yêu cầu |
+| --- | ---: | --- |
+| Hộp đã kiểm | 60 | ≥ 60 |
+| L1 (người kiểm C) / L2 (A) / L3 (B) | 20 / 20 / 20 | ≥ 10 mỗi phần |
+| Truck + Bus | 5 | ≥ 1 |
+| Hộp trong dải 30–50 m | 18 | có |
+| **Hộp ở frame khó do coach chỉ định** | **0** | **≥ 6 (thiếu)** |
+| Lỗi nặng / chính / nhẹ / chờ phân xử | 0 / 0 / 0 / 0 | |
 
-Mẫu lấy từ ba bản K2 trên theo hạn ngạch ~20 hộp/phần, seed 79.
+Tỷ lệ lỗi chính trong mẫu: 0/60 = 0%, khoảng Wilson 95%: 0–6,0%.
 
-| Hạng mục | Số |
-| --- | ---: |
-| Tổng hộp trong mẫu | 60 |
-| L1 (người kiểm C) | 20 |
-| L2 (người kiểm A) | 20 |
-| L3 (người kiểm B) | 20 |
-| Truck + Bus | 5 |
-| Hộp trong dải 30–50 m | 18 |
-| Frame quét (tìm vật thiếu) | 3 (s01f21, s02f41, s04f43) |
+## 3. Quét frame
 
-Thành phần lớp: Car 49, Cyclist 6, Bus 3, Truck 2.
+| Frame | Phần | Người quét | Kết quả |
+| --- | --- | --- | --- |
+| s01f21 | L1 | C | không thấy vật thiếu trong 50 m |
+| s02f41 | L2 | A | không thấy vật thiếu trong 50 m |
+| s04f43 | L3 | B | không thấy vật thiếu trong 50 m |
 
-## 3. Kết quả kiểm
+Đã quét 3/3 frame trong danh sách; frame có E5 xác minh: 0/3.
 
-Dữ liệu từ `qc5.csv`. Cả ba phần đã kiểm đủ 60 hộp.
+## 4. Căn cứ
 
-| Phần | Người kiểm | Đã kiểm | Lỗi |
-| --- | --- | ---: | ---: |
-| L1 | C | 20 | 0 |
-| L2 | A | 20 | 0 |
-| L3 | B | 20 | 0 |
-| **Tổng** | | **60** | **0** |
+Áp quy tắc của phiếu QC 5 theo thứ tự:
 
-### Khoảng Wilson 95% (n = 60, lỗi = 0)
+1. Không có lỗi nặng hay E5 ≤ 30 m được xác minh, nên chưa phải Rework.
+2. Hạn ngạch mẫu còn thiếu: 0 hộp ở frame khó, yêu cầu ≥ 6. Quyết định là **Hold**.
 
-- p = 0/60 = 0,000
-- Khoảng Wilson 95%: **[0,000; 0,060]**
-- Ngưỡng AQL: 10% (p_lỗi < 0,10)
+Coach không đưa danh sách frame khó, nên nhóm không lấy được hộp nào cho hạn ngạch này.
 
-Cận trên 0,060 < 0,10 → lô đạt ngưỡng chấp nhận.
+0/60 lỗi không chứng minh tỷ lệ lỗi thật dưới 5%, vì cận trên của khoảng tin cậy là 6,0%. Nhóm cũng chưa có gold để đối chiếu.
 
-## 4. Quyết định
+## 5. Việc cần làm để ra khỏi Hold
 
-**Release** — 60/60 hộp không lỗi, CI = [0,000; 0,060] nằm hoàn toàn dưới AQL 10%.
+- Xin coach danh sách frame khó, rồi kiểm bổ sung ≥ 6 hộp ở các frame đó.
