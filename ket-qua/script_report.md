@@ -42,6 +42,22 @@ với luật. Dòng thứ hai trong bảng cho biết kết quả khi không tí
 
 Precision là cận dưới: người kiểm cũng bỏ sót, nên cờ không khớp chưa chắc là cờ nhầm.
 
+## Kết quả đo vòng 2
+
+`audit_log_r2.csv` có 29 dòng, đều so được theo hộp. Script gắn 87 cờ trên snapshot `_T` và `_K1`.
+Recall 29/29 = 1,0; precision tối thiểu 29/87 = 0,333.
+
+| Mã | Dòng audit | Cờ | Khớp | Recall | Precision tối thiểu |
+| --- | ---: | ---: | ---: | --- | --- |
+| E2 | 20 | 28 | 20 | 20/20 | 20/28 |
+| E3 | 6 | 24 | 6 | 6/6 | 6/24 |
+| E4 | 3 | 3 | 3 | 3/3 | 3/3 |
+| E1 | 0 | 32 | 0 | null (mẫu số 0) | 0/32 |
+
+**Recall 1,0 không phải bằng chứng script bắt được hết lỗi.** Cả 29 dòng nằm trên hộp đã bị script gắn cờ
+(`co_bi_script_co = co`), ghi chú dùng đúng số đo của luật, và nhiều hộp được chỉnh đáy hoặc kích thước về đúng ngưỡng
+của luật. Nhật ký vòng 2 vì vậy không độc lập với script, và không đo được lỗi nào nằm ngoài cờ.
+
 ## Cờ đúng trong dữ liệu
 
 | Phần · frame · hộp | Luật | Lỗi trong audit |

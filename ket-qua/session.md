@@ -36,3 +36,11 @@ Vòng 2 giữ tác giả và frame, đổi chỗ K1/K2 (`schedule_r2.csv`).
   snapshot đầu vào của lượt đó.
 - Pre-label hai ngưỡng điểm khác nhau: L1 giữ hộp từ 0,4; L2 và L3 giữ hộp từ 0,5. Mỗi tệp `r0_L<n>.csv` là bản
   pre-label thực tế đã nạp cho phần đó.
+
+## Khóa lô cho QC5
+
+- Bộ nhãn v1: `r2_L1_K2.csv`, `r2_L2_K2.csv`, `r2_L3_K2.csv` (243 hộp) tại commit `e07b6f2`.
+- SHA256 bộ snapshot: `80f68e90c0c13c3579e2972066d4877b0252d5d9612c4bcfa2c7e111d0f9a190`; seed lấy mẫu 79; guideline v1.
+- Nhóm không có danh sách frame khó từ coach, nên mẫu không đạt hạn ngạch ≥ 6 hộp ở frame khó.
+- Chưa đề xuất đổi quy tắc nào được coach duyệt; nhóm chưa nhận đơn đổi yêu cầu.
+
