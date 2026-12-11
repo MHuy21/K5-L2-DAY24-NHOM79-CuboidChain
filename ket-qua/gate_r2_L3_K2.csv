@@ -1,0 +1,5 @@
+frame,box_id,ma_loi,luat,xu_ly,ly_do
+s02f03,10309,E3,R_TRAN,giu,46 điểm ngay ngoài hộp so với 258 điểm bên trong
+s03f47,10322,E1,R_HEADING,giu,"0 xe khác trong 10 m cùng trục hướng, 17 điểm trong hộp; nên mở lại"
+s05f17,10350,E3,R_TRAN,giu,5067 điểm ngay ngoài hộp so với 1048 điểm bên trong; nên mở lại
+s05f17,10351,E1,R_TRUC,giu,"trục dài của đám điểm lệch hướng hộp hơn 30°, 490 điểm trong hộp; nên mở lại"
