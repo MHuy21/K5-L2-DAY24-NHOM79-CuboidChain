@@ -1,5 +1,0 @@
-round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
-1,L1,s01f53,,Car,A,B,2,E5,nang,khong,,"thiếu ô tô trong phạm vi 30 m, rõ trên camera, chưa thêm hộp"
-1,L1,s01f53,,Car,A,B,2,E5,chinh,khong,,"thiếu ô tô khoảng 40 m, thấy cụm điểm, chưa thêm hộp"
-1,L1,s04f22,9966,Car,A,B,2,E4,chinh,khong,,"hộp l=1,44 m w=0,97 m cỡ Cyclist nhưng gắn nhãn Car, sai R-N79-04"
-1,L1,s05f28,9735,Car,A,B,2,E6,chinh,khong,,"hộp ma tại x=2,0 m y=-19,2 m, vị trí không có vật thể"

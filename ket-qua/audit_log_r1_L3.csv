@@ -1,3 +1,0 @@
-round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
-1,L3,s02f03,9990,Car,C,B,3,E1,nang,khong,PL,"hộp ngược đầu, yaw 3,91 rad lệch các xe cùng hướng; giống hệt r0_L3 id 4035, chưa ai sửa"
-1,L3,s03f47,,Car,C,B,3,E5,chinh,khong,T,"ô tô khoảng 39 m không có hộp; r0_L3 có hộp id 4051 nhưng tác giả C xóa ở bản T"

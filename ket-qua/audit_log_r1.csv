@@ -1,4 +1,8 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
+1,L1,s01f53,,Car,A,B,2,E5,nang,co,PL,"thiếu ô tô trong phạm vi 30 m, rõ trên camera"
+1,L1,s01f53,,Car,A,B,2,E5,chinh,co,PL,"thiếu ô tô khoảng 40 m, thấy cụm điểm"
+1,L1,s04f22,9966,Car,A,B,2,E4,chinh,co,T,"hộp l=1,44 m w=0,97 m cỡ Cyclist nhưng gắn nhãn Car, sai R-N79-04"
+1,L1,s05f28,9735,Car,A,B,2,E6,chinh,co,PL,"hộp ma tại x=2,0 m y=-19,2 m, vị trí không có vật thể"
 1,L2,s01f27,4018,Car,B,C,2,E2,chinh,co,PL,đáy ngập đất 0.42m so với mặt đường cục bộ (gz=-1.59m); nâng cả hộp +0.42m
 1,L2,s02f09,4037,Car,B,C,2,E2,chinh,co,PL,đáy lơ lửng 0.61m so với mặt đường cục bộ (gz=-1.90m); hạ cả hộp -0.61m
 1,L2,s02f41,4053,Cyclist,B,C,2,E2,chinh,co,PL,đáy lơ lửng 0.80m so với mặt đường cục bộ (gz=-1.67m); hạ cả hộp -0.80m
@@ -9,3 +13,5 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L2,s04f00,4080,Car,B,C,2,E2,chinh,co,PL,đáy lơ lửng 0.39m so với mặt đường cục bộ (gz=-1.71m); hạ cả hộp -0.39m
 1,L2,s05f00,4089,Cyclist,B,C,2,E2,chinh,co,PL,đáy ngập đất 0.30m so với mặt đường cục bộ (gz=-2.10m); nâng cả hộp +0.30m
 1,L2,s03f23,4104,Pedestrian,B,C,2,E3,chinh,co,T,kích thước l=1.08m w=1.00m vượt dải Pedestrian R-N79-03 (0.3-0.9m ±15%); thu về l=0.85m w=0.80m
+1,L3,s02f03,9990,Car,C,B,3,E1,nang,co,PL,"hộp ngược đầu, yaw 3,91 rad lệch các xe cùng hướng; giống hệt r0_L3 id 4035, chưa ai sửa trước lượt 3"
+1,L3,s03f47,,Car,C,B,3,E5,chinh,khong,T,ô tô khoảng 39 m không có hộp; r0_L3 có hộp id 4051 nhưng tác giả C xóa ở bản T
