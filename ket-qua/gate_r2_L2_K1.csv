@@ -1,0 +1,15 @@
+frame,box_id,ma_loi,luat,xu_ly,ly_do
+s01f27,10228,E2,R_DAY,giu,"đáy cao hơn mặt đường ước lượng 0,41 m, 932 điểm trong hộp"
+s01f27,10220,E1,R_HEADING,giu,"0 xe khác trong 10 m cùng trục hướng, 43 điểm trong hộp; nên mở lại"
+s02f09,10232,E1,R_HEADING,giu,"2 xe khác trong 10 m cùng trục hướng, 278 điểm trong hộp"
+s02f09,10238,E1,R_HEADING,giu,"2 xe khác trong 10 m cùng trục hướng, 109 điểm trong hộp"
+s02f09,10243,E2,R_DAY,giu,"đáy thấp hơn mặt đường ước lượng 0,32 m, 20 điểm trong hộp"
+s02f09,10229,E1,R_HEADING,giu,"2 xe khác trong 10 m cùng trục hướng, 110 điểm trong hộp"
+s02f09,10244,E2,R_DAY,giu,"đáy thấp hơn mặt đường ước lượng 0,55 m, 32 điểm trong hộp; nên mở lại"
+s02f09,10244,E3,R_TRAN,giu,10 điểm ngay ngoài hộp so với 13 điểm bên trong; nên mở lại
+s03f23,10263,E2,R_DAY,giu,"đáy thấp hơn mặt đường ước lượng 0,31 m, 499 điểm trong hộp"
+s03f23,10257,E2,R_DAY,giu,"đáy thấp hơn mặt đường ước lượng 0,49 m, 646 điểm trong hộp"
+s03f23,10258,E2,R_DAY,giu,"đáy cao hơn mặt đường ước lượng 0,31 m, 106 điểm trong hộp"
+s04f00,10271,E2,R_DAY,giu,"đáy cao hơn mặt đường ước lượng 0,37 m, 264 điểm trong hộp"
+s04f00,10279,E3,R_TRAN,giu,19 điểm ngay ngoài hộp so với 132 điểm bên trong
+s05f00,10285,E2,R_DAY,giu,"đáy cao hơn mặt đường ước lượng 0,53 m, 1363 điểm trong hộp; nên mở lại"
