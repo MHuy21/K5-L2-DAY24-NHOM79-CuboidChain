@@ -1,0 +1,11 @@
+round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
+1,L2,s01f27,4018,Car,B,C,2,E2,chinh,co,PL,đáy ngập đất 0.42m so với mặt đường cục bộ (gz=-1.59m); nâng cả hộp +0.42m
+1,L2,s02f09,4037,Car,B,C,2,E2,chinh,co,PL,đáy lơ lửng 0.61m so với mặt đường cục bộ (gz=-1.90m); hạ cả hộp -0.61m
+1,L2,s02f41,4053,Cyclist,B,C,2,E2,chinh,co,PL,đáy lơ lửng 0.80m so với mặt đường cục bộ (gz=-1.67m); hạ cả hộp -0.80m
+1,L2,s03f23,4059,Car,B,C,2,E2,chinh,co,PL,đáy lơ lửng 0.36m so với mặt đường cục bộ (gz=-1.27m); hạ cả hộp -0.36m
+1,L2,s03f23,4062,Car,B,C,2,E2,chinh,co,PL,đáy lơ lửng 0.35m so với mặt đường cục bộ (gz=-1.28m); hạ cả hộp -0.35m
+1,L2,s03f23,4067,Car,B,C,2,E2,chinh,co,PL,đáy lơ lửng 0.48m so với mặt đường cục bộ (gz=-2.73m); hạ cả hộp -0.48m
+1,L2,s04f00,4079,Car,B,C,2,E2,chinh,co,PL,đáy lơ lửng 0.32m ở khoảng cách 4.3m (gz=-1.77m); hạ cả hộp -0.32m
+1,L2,s04f00,4080,Car,B,C,2,E2,chinh,co,PL,đáy lơ lửng 0.39m so với mặt đường cục bộ (gz=-1.71m); hạ cả hộp -0.39m
+1,L2,s05f00,4089,Cyclist,B,C,2,E2,chinh,co,PL,đáy ngập đất 0.30m so với mặt đường cục bộ (gz=-2.10m); nâng cả hộp +0.30m
+1,L2,s03f23,4104,Pedestrian,B,C,2,E3,chinh,co,T,kích thước l=1.08m w=1.00m vượt dải Pedestrian R-N79-03 (0.3-0.9m ±15%); thu về l=0.85m w=0.80m
