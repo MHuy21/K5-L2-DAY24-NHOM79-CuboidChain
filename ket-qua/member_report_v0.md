@@ -34,7 +34,7 @@ Chốt trước vòng 2. Cùng định nghĩa, cùng đơn vị, cùng cơ sở 
 | --- | --- | --- | --- | ---: | ---: | --- |
 | A | Bỏ lọt 2 lỗi trên 60 hộp ở lượt kiểm 1 | Trước khi chuyền: xem hướng đầu mọi xe ở 30–50 m và quét camera tìm vật thiếu | Lỗi lượt sau tìm thêm / 100 hộp mình kiểm 1 | 3,3 | ≤ 1,6 | A chưa xác nhận |
 | B | Phần L2 còn 9 lỗi E2 trên 79 hộp bản `r1_L2_T.csv` sau lượt tác giả | Trước khi xuất bản tác giả: xem đáy từng hộp ở view Side, chỉnh đến lệch ≤ 0,30 m hoặc ghi lý do giữ | Lỗi E2 còn sau lượt tác giả / 100 hộp phần mình | 11,4 | ≤ 5,7 | B xác nhận 2026-12-11 |
-| C | 1 lỗi E5 do xóa hộp có vật thật (60 hộp) | Đối chiếu camera trước khi xóa mỗi hộp pre-label | Lỗi E5 do xóa nhầm / 100 hộp phần mình | 1,7 | 0 | C chưa xác nhận |
+| C | 1 lỗi E5 do xóa hộp có vật thật (60 hộp) | Đối chiếu camera trước khi xóa mỗi hộp pre-label | Lỗi E5 do xóa nhầm / 100 hộp phần mình | 1,7 | 0 | C xác nhận 2026-12-11 |
 
 ### Cách đếm của B
 

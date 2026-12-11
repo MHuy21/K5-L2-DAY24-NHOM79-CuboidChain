@@ -1,1 +1,9 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu,co_bi_script_co
+2,L2,s01f27,10228,Truck,B,C,3,E2,chinh,co,T,đáy lệch mặt đường +0.41m (gz=-2.30m); chỉnh z đáy chạm nền,co
+2,L2,s02f09,10243,Car,B,C,3,E2,chinh,co,T,đáy lệch mặt đường -0.32m (gz=-1.88m); chỉnh z đáy chạm nền,co
+2,L2,s02f09,10244,Car,B,C,3,E2,chinh,co,T,đáy lệch mặt đường -0.55m (gz=-0.92m); chỉnh z đáy chạm nền,co
+2,L2,s03f23,10257,Car,B,C,3,E2,chinh,co,T,đáy lệch mặt đường -0.49m (gz=-1.32m); chỉnh z đáy chạm nền,co
+2,L2,s03f23,10258,Car,B,C,3,E2,chinh,co,T,đáy lệch mặt đường +0.31m (gz=-2.20m); chỉnh z đáy chạm nền,co
+2,L2,s03f23,10263,Car,B,C,3,E2,chinh,co,T,đáy lệch mặt đường -0.31m (gz=-1.30m); chỉnh z đáy chạm nền,co
+2,L2,s04f00,10271,Car,B,C,3,E2,chinh,co,T,đáy lệch mặt đường +0.37m (gz=-2.42m); chỉnh z đáy chạm nền,co
+2,L2,s05f00,10285,Car,B,C,3,E2,chinh,co,T,đáy lệch mặt đường +0.53m (gz=-2.11m); chỉnh z đáy chạm nền,co
