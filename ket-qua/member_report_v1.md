@@ -30,7 +30,7 @@ Công thức theo `RUBRIC.md`: `Mức đạt = clip((v2 − v1) / (mục tiêu �
 | B | Còn 9/79 lỗi E2 sau lượt tác giả (`L2`) | Xem đáy từng hộp ở view Side trước khi xuất | Lỗi E2 còn sau lượt tác giả / 100 hộp phần mình | 11,4 | ≤ 5,7 | 10,1 (8/79 ở `L2`) | 0,23 (22,8%) |
 | C | 1/60 lỗi E5 do xóa nhầm hộp (`L3`) | Đối chiếu camera trước khi xóa hộp pre-label | Lỗi E5 do xóa nhầm / 100 hộp phần mình | 1,7 | 0,0 | 0,0 (0/62 ở `L3`) | 1,00 (100%) |
 
-- Điểm yếu và mục tiêu của A trong `member_report_v0.md` còn ghi "A chưa xác nhận".
+- Số và mục tiêu của A đã commit trước vòng 2 (`8bc79ed`); A xác nhận ngày 2026-12-11, sau khi có kết quả vòng 2.
 - **Trung bình mức đạt của nhóm:** `(0,00 + 0,23 + 1,00) / 3 = 0,41` (tương đương **2,87 / 7 điểm** cải thiện theo công thức Rubric).
 - **Giải thích thay đổi vai & bối cảnh đo:** Ở vòng 2, lịch chuyền giữ nguyên tác giả và frame nhưng đổi chỗ K1/K2 (`A` kiểm 1 cho `L2` thay vì `L3`; `B` kiểm 1 cho `L3` thay vì `L1`; `C` kiểm 1 cho `L1` thay vì `L2`). Phần `L3` tăng từ 60 lên 62 hộp do khôi phục xe thiếu `s03f47` và giữ bổ sung từ vòng 1.
 
