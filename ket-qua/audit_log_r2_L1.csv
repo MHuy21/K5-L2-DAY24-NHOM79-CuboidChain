@@ -1,0 +1,22 @@
+round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu,co_bi_script_co
+2,L1,s01f21,10117,Car,A,C,2,E2,chinh,co,T,đáy lệch mặt đường -0.60m (gz=-1.86m); chỉnh z đáy chạm nền,co
+2,L1,s01f53,10129,Cyclist,A,C,2,E2,chinh,co,T,đáy lệch mặt đường +0.34m (gz=-1.87m); chỉnh z đáy chạm nền,co
+2,L1,s01f53,10133,Cyclist,A,C,2,E3,chinh,co,T,"kích thước (1.33,0.76,1.52)m ngoài dải Cyclist R-N79-03; chỉnh về (1.65,0.76,1.52)m",co
+2,L1,s01f53,10135,Cyclist,A,C,2,E2,chinh,co,T,đáy lệch mặt đường -0.37m (gz=-2.06m); chỉnh z đáy chạm nền,co
+2,L1,s01f53,10136,Car,A,C,2,E3,chinh,co,T,"kích thước (3.34,1.80,1.02)m ngoài dải Car R-N79-03; chỉnh về (3.90,1.80,1.45)m",co
+2,L1,s01f53,10136,Car,A,C,2,E2,chinh,co,T,đáy lệch mặt đường +0.58m (gz=-1.84m); chỉnh z đáy chạm nền,co
+2,L1,s01f53,10137,Car,A,C,2,E4,chinh,co,T,Car kích thước l=4.58m w=2.24m h=2.46m vượt dải Car R-N79-03/04; đổi nhãn sang Truck,co
+2,L1,s02f16,10148,Car,A,C,2,E2,chinh,co,T,đáy lệch mặt đường +0.43m (gz=-1.76m); chỉnh z đáy chạm nền,co
+2,L1,s03f01,10156,Cyclist,A,C,2,E2,chinh,co,T,đáy lệch mặt đường +0.37m (gz=-1.60m); chỉnh z đáy chạm nền,co
+2,L1,s03f01,10161,Car,A,C,2,E2,chinh,co,T,đáy lệch mặt đường +0.40m (gz=-1.67m); chỉnh z đáy chạm nền,co
+2,L1,s03f01,10163,Car,A,C,2,E3,chinh,co,T,"kích thước (3.10,1.68,1.70)m ngoài dải Car R-N79-03; chỉnh về (3.80,1.68,1.70)m",co
+2,L1,s03f01,10164,Car,A,C,2,E4,chinh,co,T,Car kích thước l=6.63m w=2.28m h=2.25m vượt dải Car R-N79-03/04; đổi nhãn sang Truck,co
+2,L1,s04f22,10168,Car,A,C,2,E2,chinh,co,T,đáy lệch mặt đường +0.35m (gz=-1.81m); chỉnh z đáy chạm nền,co
+2,L1,s04f22,10192,Car,A,C,2,E4,chinh,co,T,Car kích thước l=4.99m w=2.01m h=2.63m vượt dải Car R-N79-03/04; đổi nhãn sang Truck,co
+2,L1,s04f22,10194,Car,A,C,2,E3,chinh,co,T,"kích thước (5.14,2.55,1.83)m ngoài dải Car R-N79-03; chỉnh về (5.14,2.10,1.83)m",co
+2,L1,s04f22,10196,Cyclist,A,C,2,E3,chinh,co,T,"kích thước (1.25,1.00,1.56)m ngoài dải Cyclist R-N79-03; chỉnh về (1.65,1.00,1.56)m",co
+2,L1,s05f28,10202,Car,A,C,2,E2,chinh,co,T,đáy lệch mặt đường +0.30m (gz=-1.91m); chỉnh z đáy chạm nền,co
+2,L1,s05f28,10204,Car,A,C,2,E2,chinh,co,T,đáy lệch mặt đường -0.43m (gz=-1.40m); chỉnh z đáy chạm nền,co
+2,L1,s05f28,10205,Car,A,C,2,E2,chinh,co,T,đáy lệch mặt đường +0.32m (gz=-1.66m); chỉnh z đáy chạm nền,co
+2,L1,s05f28,10207,Car,A,C,2,E3,chinh,co,T,"kích thước (4.83,2.52,2.24)m ngoài dải Car R-N79-03; chỉnh về (4.83,2.10,2.05)m",co
+2,L1,s05f28,10207,Car,A,C,2,E2,chinh,co,T,đáy lệch mặt đường -0.38m (gz=-1.47m); chỉnh z đáy chạm nền,co
